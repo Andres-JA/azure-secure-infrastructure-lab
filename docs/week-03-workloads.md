@@ -85,4 +85,34 @@ This complements the direct SQL test with an application response. The screensho
 
 A separate [PostgreSQL session check](../screenshots/3.4.3-postgresql-session-check.png) returned `0 rows` for `lab_app`. It records no matching session at that instant and is not used as evidence of an active application connection.
 
+## 5. Positive and Negative Security Tests
+
+Tested permitted connections and deliberate access failures to check the behavior of the network policy:
+
+| Connection | Expected | Observed |
+|---|---|---|
+| Authorized network → web VM, TCP 22 | Allow | `TcpTestSucceeded: True` |
+| Alternate network → web VM, TCP 80 | Allow | `TcpTestSucceeded: True` |
+| Alternate network → web VM, TCP 22 | Block | `TcpTestSucceeded: False` |
+| Web VM → private PostgreSQL | Allow | SQL query returned one row |
+| Web VM → private VM, TCP 8080 | Block | Connection timed out |
+
+For the private-port test, a temporary HTTP server on `vm-app` recorded a local request with status **200**, while the request from `vm-web` timed out. This control helps distinguish a blocked network path from a service that was never started.
+
+The [security test record](security-tests.md) contains the commands, screenshots, and interpretation of these results. These checks validate the tested paths; they do not establish isolation from every possible source or port.
+
+## Results and Skills Demonstrated
+
+| Result | Skill demonstrated |
+|---|---|
+| Web VM deployed and Nginx running | Linux workload deployment and service verification |
+| Private PostgreSQL queried from the web VM | Private networking and database connectivity |
+| Narrow PostgreSQL NSG exception added | Access control through explicit network rules |
+| Public API returned the project record | Application connectivity troubleshooting |
+| Allowed and blocked paths tested | Security validation with positive and negative controls |
+
+**Status:** workload deployment and the recorded connectivity tests are documented. The application source, service configurations, and database setup scripts still need to be added for full reproducibility. Database role privileges and the SSH jump method are not established by these screenshots.
+
+The private VM now holds PostgreSQL rather than serving only as a disposable test VM. Final backup and resource cleanup remain part of the project closeout; this document does not claim that the VMs or their associated resources have been removed.
+
 [Back to project overview](../README.md)

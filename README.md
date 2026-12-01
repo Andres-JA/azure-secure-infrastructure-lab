@@ -8,7 +8,7 @@
 
 This hands-on project builds a segmented Azure environment for a public Linux web server and a private Linux workload. It demonstrates Azure administration skills through documented configuration, security decisions, connectivity tests, and cost management while preparing for the **Microsoft Azure Administrator (AZ-104)** certification.
 
-The lab uses **Azure for Students**. **Weeks 1 and 2 are documented:** governance, budget settings, the VNet, workload subnets, and initial NSG policies are covered with screenshots. Week 3 focuses on workloads and connectivity testing, including the private PostgreSQL tier.
+The lab uses **Azure for Students**. **Weeks 1 through 3 are documented:** governance, networking, Linux workloads, private PostgreSQL access, and connectivity tests are covered with screenshots. Final backup and cleanup remain part of project closeout.
 
 ## Project Objectives
 
@@ -56,7 +56,7 @@ The planned security tests will verify public HTTP access, restricted administra
 |---|---|---|
 | Week 1 | Resource Governance & Azure Setup | Completed |
 | Week 2 | Virtual Networking & Security | Completed — design and initial policies documented |
-| Week 3 | Virtual Machines & Connectivity | Planned |
+| Week 3 | Virtual Machines & Connectivity | Workloads and tests documented; final cleanup pending |
 | Week 4 | Monitoring, Cost Management & Documentation | Planned |
 
 ---
@@ -109,6 +109,17 @@ The current user's Owner role is recorded as part of the subscription review. Cu
 - Identified evidence limits: the Week 2 screenshots show rule definitions, while subnet associations and traffic behavior require separate verification.
 
 [Week 2: Virtual Networking and Security](docs/week-02-networking.md) contains the configuration tables, screenshots, and security reasoning. Week 3 covers workload tests and the additional PostgreSQL access rule.
+
+---
+
+## Week 3 — Linux Workloads & Security Tests
+
+Deployed the web VM, verified Nginx, and extended the private workload into a PostgreSQL database tier. The evidence records a successful SQL query, a JSON API response, and tests of allowed HTTP/SSH access and blocked SSH/private-port access.
+
+- [Week 3: Linux Workloads, PostgreSQL, and Security Tests](docs/week-03-workloads.md)
+- [Security test commands, results, and evidence](docs/security-tests.md)
+
+The workload and test documentation is complete for the available evidence. Application source and setup files, final database backup, and resource cleanup remain pending.
 
 ---
 
