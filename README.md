@@ -8,7 +8,7 @@
 
 This hands-on project builds a segmented Azure environment for a public Linux web server and a private Linux workload. It demonstrates Azure administration skills through documented configuration, security decisions, connectivity tests, and cost management while preparing for the **Microsoft Azure Administrator (AZ-104)** certification.
 
-The lab uses **Azure for Students**. **Weeks 1 through 3 are documented:** governance, networking, Linux workloads, private PostgreSQL access, and connectivity tests are covered with screenshots. Final backup and cleanup remain part of project closeout.
+The lab uses **Azure for Students**. **Weeks 1 through 3 are documented, and Week 4 is in progress:** monitoring, Activity Log export to Storage, and a CPU alert are now documented with screenshots. Final cost analysis, automation documentation, backup, and cleanup remain part of project closeout.
 
 ## Project Objectives
 
@@ -16,39 +16,44 @@ The lab uses **Azure for Students**. **Weeks 1 through 3 are documented:** gover
 - Configure resource groups, virtual networks, and subnets.
 - Deploy and manage Linux virtual machines.
 - Implement network security using Network Security Groups (NSGs).
-- Apply Azure Role-Based Access Control (RBAC).
+- Review Azure Role-Based Access Control (RBAC) and resource scopes.
 - Monitor infrastructure using Azure Monitor.
 - Manage cloud resources and optimize costs.
 - Document the deployment process and technical decisions.
 
-## Planned Architecture
+## Architecture
 
 ![Planned Azure architecture showing a public Nginx web VM, a private Linux VM, separate subnets and NSGs, and supporting governance and monitoring services](screenshots/architecture-diagram.png)
 
-*Target architecture for the lab. The diagram includes planned resources and optional extensions; implementation progress is tracked below. IP addresses shown in the diagram are illustrative.*
+*Conceptual architecture. Diagram labels and addresses are illustrative; the documented workload configuration and weekly evidence describe the implementation. Key Vault remains an optional extension.*
 
 ### Traffic Flow and Security Design
 
 1. **Public web access:** Internet users reach the public IP associated with the Linux web VM running Nginx. The configured web NSG rules allow HTTP on port 80 for the demonstration and restrict SSH on port 22 to the administrator's public IP (intended as `/32`).
-2. **Network segmentation:** `vnet-az104` separates the web workload (`10.0.1.0/24`) from the private workload (`10.0.2.0/24`). The web and private NSG rule sets are documented in Week 2; workload connectivity testing follows in Week 3.
-3. **Private workload access:** The internal Linux VM will have no public IP. The lab will test an explicit SSH exception from the web subnet and a deny rule for other traffic from that subnet, demonstrating both permitted and blocked connections.
-4. **Operations and governance:** Azure Monitor is planned for metrics and alerts. Resource organization, access management, and spending visibility are addressed through the resource group, Azure RBAC, and Cost Management.
+2. **Network segmentation:** `vnet-az104` separates the web/application VM (`10.0.1.4`) from the private PostgreSQL VM (`10.0.2.4`). Week 3 records a successful SQL query and tests of permitted and blocked connections.
+3. **Private database access:** `vm-app` has no public IP. A TCP 5432 exception allows the web VM to reach PostgreSQL before the broader web-to-private deny. The application design uses Nginx with Flask/Gunicorn to serve `/api/projects`.
+4. **Operations and governance:** Azure Monitor metrics cover both VMs, and an enabled CPU rule targets `vm-web`. Administrative Activity Log events are archived to `staz104logs`. Resource tags and budget notifications provide ownership and spending visibility.
 
-The diagram labels the internal tier as **App/DB**; the core exercise uses a temporary private Linux VM for connectivity tests. Storage-based log export and Key Vault are optional extensions shown in the diagram.
+The internal tier hosts PostgreSQL as part of the expanded lab. Its data and configuration need to be preserved before final cleanup. Storage export covers Azure administrative activity; application and database log collection is not demonstrated.
 
 ### Core Configuration
 
 | Resource | Configuration |
 |---|---|
 | Resource Group | `rg-az104-lab` |
+| Deployment Region | North Central US |
 | Virtual Network | `vnet-az104` |
 | VNet Address Space | `10.0.0.0/16` |
 | Web Subnet | `10.0.1.0/24` |
 | Private Subnet | `10.0.2.0/24` |
+| Web/Application VM | `vm-web`, private IP `10.0.1.4` |
+| Database VM | `vm-app`, private IP `10.0.2.4`, no public IP |
+| Database | PostgreSQL, `labdb` |
+| Log Archive | `staz104logs` |
 | Operating System | Ubuntu Server 24.04 LTS |
 | Cloud Provider | Microsoft Azure |
 
-The planned security tests will verify public HTTP access, restricted administrative access, and the NSG rules between the two subnets.
+The recorded security tests cover HTTP reachability, source-restricted SSH, private database access, and a blocked private port. Commands, evidence, and limitations are documented in the [security test record](docs/security-tests.md).
 
 ## Project Roadmap
 
@@ -57,7 +62,7 @@ The planned security tests will verify public HTTP access, restricted administra
 | Week 1 | Resource Governance & Azure Setup | Completed |
 | Week 2 | Virtual Networking & Security | Completed — design and initial policies documented |
 | Week 3 | Virtual Machines & Connectivity | Workloads and tests documented; final cleanup pending |
-| Week 4 | Monitoring, Cost Management & Documentation | Planned |
+| Week 4 | Monitoring, Cost Management & Documentation | In progress — monitoring and alerts documented |
 
 ---
 
@@ -79,7 +84,7 @@ Establish the foundation of the Azure infrastructure by organizing cloud resourc
 | Budget configuration | Captured `budget-az104-lab` with a monthly amount of USD 10 | [Budget configuration](screenshots/1.3.2-budget-configuration.png) |
 | Alert configuration | Captured actual-cost thresholds at 50%, 80%, and 100% (USD 5, 8, and 10) | [Alert configuration](screenshots/1.3.3-budget-alerts.png) |
 
-The budget screenshots show configuration settings; notification delivery has not yet been documented. The budget supports spending awareness and does not enforce a spending cap.
+The budget settings are complemented by a [received notification at the USD 5 threshold](screenshots/4.2.1-budget-50-percent-email-notification.jpeg), representing 50% of the USD 10 budget. The budget supports spending awareness and does not enforce a spending cap.
 
 The current user's Owner role is recorded as part of the subscription review. Custom RBAC assignments and access tests have not yet been documented.
 
@@ -123,6 +128,21 @@ The workload and test documentation is complete for the available evidence. Appl
 
 ---
 
+## Week 4 — Monitoring & Project Closeout
+
+**Status: In progress.** The first documentation update covers:
+
+- CPU and network metrics for both VMs.
+- Administrative Activity Log export to Storage and evidence of a received log blob.
+- An enabled CPU alert for `vm-web`: average CPU above 80% over five minutes, evaluated every minute.
+- A verified email recipient and received action group membership notification. The sample alert test returned `Unknown`; successful test delivery is not confirmed.
+
+[Week 4: Monitoring, Automation, and Project Closeout](docs/week-04-monitoring.md) includes the screenshots, observations, and remaining work.
+
+Cost and Bicep validation screenshots are published. Their detailed analysis, application source and setup files, final backup, and cleanup documentation remain pending.
+
+---
+
 ## Technologies
 
 - Microsoft Azure
@@ -131,8 +151,10 @@ The workload and test documentation is complete for the available evidence. Appl
 - Azure RBAC
 - Azure Cost Management
 - Azure Virtual Network and Network Security Groups
-- Azure Virtual Machines (planned)
-- Azure Monitor (planned)
+- Azure Virtual Machines and Ubuntu Linux
+- Nginx, Flask/Gunicorn, and PostgreSQL
+- Azure Monitor metrics, alerts, and action groups
+- Azure Storage for Activity Log archival
 - Git & GitHub
 
 ## Learning Outcomes
