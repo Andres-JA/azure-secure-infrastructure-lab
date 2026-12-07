@@ -78,7 +78,7 @@ Ran the action group test using **Metric alert - Static threshold**. The portal 
 
 Reviewed Cost Analysis at the **`rg-az104-lab`** scope, grouped by service for **November 2026**. The captured view shows **USD 5.95 actual cost** and **USD 6.81 forecast**. These are historical values from the saved view, not a final invoice or a current balance.
 
-The separate budget email records a notification at **USD 5**, or **50% of the USD 10 monthly budget**, generated on November 28, 2026. This demonstrates receipt of a budget notification independently of the CPU action group test described above.
+The separate budget email records a notification at **USD 5**, or **50% of the USD 10 monthly budget**, generated on November 28, 2026. This demonstrates receipt of a budget notification independently of the CPU action group test described above. The [cost analysis](cost-analysis.md) explains the reporting period, service categories, and evidence limits.
 
 ![Resource group cost analysis for November 2026 showing actual and forecast spending](../evidence/week-04/4.2-azure-cost-analysis.png)
 
