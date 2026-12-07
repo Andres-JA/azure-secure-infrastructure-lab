@@ -111,7 +111,7 @@ The [security test record](security-tests.md) contains the commands, screenshots
 | Public API returned the project record | Application connectivity troubleshooting |
 | Allowed and blocked paths tested | Security validation with positive and negative controls |
 
-**Status:** workload deployment and the recorded connectivity tests are documented. The application source, service configurations, and database setup scripts still need to be added for full reproducibility. Database role privileges and the SSH jump method are not established by these screenshots.
+**Status:** workload deployment and the recorded connectivity tests are documented. The application is a test workload for Azure administration; publishing its source, service configurations, and database setup scripts is outside the project scope. Database role privileges and the SSH jump method are not established by these screenshots.
 
 The private VM now holds PostgreSQL rather than serving only as a disposable test VM. Final backup and resource cleanup remain part of the project closeout; this document does not claim that the VMs or their associated resources have been removed.
 

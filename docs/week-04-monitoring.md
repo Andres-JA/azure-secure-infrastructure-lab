@@ -4,7 +4,7 @@
 
 Observe the deployed workloads, retain administrative activity logs, configure a CPU notification rule, and prepare the lab for reproducible management and final cleanup.
 
-**Status: In progress.** This first update documents monitoring, Activity Log export, and the CPU alert. Cost analysis, Bicep validation details, backup, and cleanup will be covered in the next update.
+**Status: Azure administration activities documented.** This record covers monitoring, Activity Log export, CPU alert configuration, cost review, and Bicep validation. Final database backup and resource cleanup are not evidenced and remain operational closeout tasks.
 
 ## 1. CPU and Network Metrics
 
@@ -74,11 +74,73 @@ Ran the action group test using **Metric alert - Static threshold**. The portal 
 
 **Confirmed:** the CPU rule is enabled, the recipient is verified, and the membership email was received. **Not confirmed:** successful delivery of the sample alert or a real CPU-triggered notification. No CPU overload was induced for this test.
 
-## Remaining Closeout Work
+## 4. Cost Review and Budget Notification
 
-- Document the cost analysis and distinguish actual spending from forecast values.
-- Explain the scope of Bicep and its successful validation and no-change what-if result.
-- Preserve the application configuration and database backup before resource cleanup.
-- Record which resources are removed or retained and the final project status.
+Reviewed Cost Analysis at the **`rg-az104-lab`** scope, grouped by service for **November 2026**. The captured view shows **USD 5.95 actual cost** and **USD 6.81 forecast**. These are historical values from the saved view, not a final invoice or a current balance.
+
+The separate budget email records a notification at **USD 5**, or **50% of the USD 10 monthly budget**, generated on November 28, 2026. This demonstrates receipt of a budget notification independently of the CPU action group test described above.
+
+![Resource group cost analysis for November 2026 showing actual and forecast spending](../evidence/week-04/4.2-azure-cost-analysis.png)
+
+## 5. Network Infrastructure as Code
+
+Added [infrastructure/main.bicep](../infrastructure/main.bicep) at resource group scope. It describes the network configuration used by the lab:
+
+| Resource | Configuration captured in Bicep |
+|---|---|
+| `vnet-az104` | `10.0.0.0/16`, with default, web, and private subnets |
+| `nsg-web` | Public HTTP and SSH restricted by `adminSshCidr` |
+| `nsg-private` | SSH exception, exact-host PostgreSQL exception, and web-to-private deny |
+| Workload subnets | References to their corresponding NSGs |
+| Resource metadata | Project, environment, and owner tags |
+
+The parameters are **`location`**, defaulting to `northcentralus`, and **`adminSshCidr`**, supplied explicitly as the administrator's public IPv4 address with `/32`.
+
+The template covers network resources. VM creation, PostgreSQL installation, the application, Storage, alert rules, and NAT Gateway are outside its declared scope. The application serves as a test workload for Azure administration; publishing its source and setup files is outside this project's scope.
+
+### Compilation and Validation
+
+Compiled the template successfully with Bicep CLI **0.49.2**, then validated it against the existing lab resource group. The following commands can be run from the repository root after Azure CLI sign-in and subscription selection:
+
+```powershell
+az bicep build --file infrastructure/main.bicep --outfile "$env:TEMP\az104-main.json"
+
+$adminSshCidr = "<AUTHORIZED_PUBLIC_IPV4>/32"
+az deployment group validate --resource-group rg-az104-lab --template-file infrastructure/main.bicep --parameters adminSshCidr="$adminSshCidr" --query properties.provisioningState --output tsv
+```
+
+The captured server-side validation returned **`Succeeded`**. The successful compilation was recorded in the working session; a separate compilation screenshot is not included.
+
+![Azure deployment validation returning Succeeded for the Bicep template](../evidence/week-04/4.3.2-bicep-validate.png)
+
+### What-If Review
+
+Previewed the deployment without applying it:
+
+```powershell
+az deployment group what-if --resource-group rg-az104-lab --template-file infrastructure/main.bicep --parameters adminSshCidr="$adminSshCidr"
+```
+
+The output reports **3 no change, 10 to ignore**. Both NSGs and the VNet are unchanged in the prediction. The listed VMs, disks, interfaces, public IP, SSH key resources, and storage account are ignored because they are outside this template's managed resource set.
+
+![What-if output predicting no changes to the three network resources and ignoring ten other resources](../evidence/week-04/4.3.3-bicep-what-if-no-changes.png)
+
+This result supports agreement between the template and the compared network resources at that time. It does not establish that the entire environment can be rebuilt from this file. No deployment was required for the validation exercise. Before any future deployment, repeat what-if and review subnet and outbound connectivity changes in particular.
+
+## 6. Administrative Results and Closeout
+
+| Area | Evidence-based result |
+|---|---|
+| Monitoring | CPU and network metrics reviewed for both VMs |
+| Audit trail | Administrative Activity Log export reached Storage |
+| Alerting | CPU rule enabled; email verified; sample delivery remains unconfirmed |
+| Cost management | Actual and forecast spending reviewed; budget email received |
+| Automation | Network template compiled, validated, and compared using what-if |
+
+The lab demonstrates Azure administration across resource governance, network security, Linux compute, monitoring, and cost awareness. The application and database provide realistic traffic for the infrastructure exercises.
+
+**Operational closeout remains pending:** preserve any needed PostgreSQL data and exported logs, review the resource inventory, and record which resources are retained or removed. Resource cleanup has not been demonstrated. The existing evidence must not be read as confirmation that Azure resources are stopped or deleted.
+
+The final cleanup review should include the VMs and their disks, public IPs, any NAT Gateway, Storage, and monitoring resources. Activity Log export was configured at subscription scope, so its diagnostic setting also needs review when its storage destination is retired.
 
 [Back to project overview](../README.md)
