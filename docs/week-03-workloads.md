@@ -10,7 +10,7 @@ Deployed **`vm-web`** in **`rg-az104-lab`**. The deployment completed successful
 
 The web VM uses Ubuntu Server 24.04 LTS on `subnet-web` (`10.0.1.0/24`). Its private address, `10.0.1.4`, is used for communication with the database tier.
 
-![Successful deployment of vm-web, its network interface, and public IP resource](../screenshots/3.1-web-vm-deployment.png)
+![Successful deployment of vm-web, its network interface, and public IP resource](../evidence/week-03/3.1-web-vm-deployment.png)
 
 ## 2. Nginx Service
 
@@ -22,13 +22,13 @@ sudo systemctl status nginx --no-pager
 
 The output shows **`active (running)`** and **`enabled`**, confirming that Nginx was running and configured to start at boot at the time of the check.
 
-![Nginx service enabled and active on vm-web](../screenshots/3.2-nginx-service-status.png)
+![Nginx service enabled and active on vm-web](../evidence/week-03/3.2-nginx-service-status.png)
 
 ## 3. Web Page
 
 Published a custom lab page describing the VM, network segmentation, and access controls. The page provides a visible application response for the HTTP demonstration; the TCP connectivity checks are recorded separately in the security test section.
 
-![Custom Azure Infrastructure Lab page served by the web workload](../screenshots/3.3-http-web-page.png)
+![Custom Azure Infrastructure Lab page served by the web workload](../evidence/week-03/3.3-http-web-page.png)
 
 ## 4. Private PostgreSQL Workload
 
@@ -56,7 +56,7 @@ The VM network settings confirm that **`nsg-private` is attached to `snet-privat
 
 The database exception matches before the broader deny. Restricting it to the two VM addresses permits the demonstrated database connection while keeping other web-to-private ports blocked. The SSH exception remains broader, at subnet scope.
 
-![Private NSG association and inbound rules, including the PostgreSQL exception at priority 250](../screenshots/3.4.2-private-nsg-postgresql-rule.png)
+![Private NSG association and inbound rules, including the PostgreSQL exception at priority 250](../evidence/week-03/3.4.2-private-nsg-postgresql-rule.png)
 
 ### Database Query from the Web VM
 
@@ -69,7 +69,7 @@ psql -h 10.0.2.4 -U lab_app -d labdb -W \
 
 The result contains one project row, confirming a successful connection, database login, and read operation from the web VM at the time of the test.
 
-![Successful PostgreSQL query from vm-web to the private database returning one project row](../screenshots/3.4.4-postgresql-query-from-web.png)
+![Successful PostgreSQL query from vm-web to the private database returning one project row](../evidence/week-03/3.4.4-postgresql-query-from-web.png)
 
 ### Application Response
 
@@ -81,9 +81,9 @@ Opened `/api/projects` in the browser and received the same project ID and name 
 
 This complements the direct SQL test with an application response. The screenshot shows the endpoint output; it does not expose the application's source code or connection configuration.
 
-![Public API endpoint returning the lab project record as JSON](../screenshots/3.4.5-api-projects-browser.png)
+![Public API endpoint returning the lab project record as JSON](../evidence/week-03/3.4.5-api-projects-browser.png)
 
-A separate [PostgreSQL session check](../screenshots/3.4.3-postgresql-session-check.png) returned `0 rows` for `lab_app`. It records no matching session at that instant and is not used as evidence of an active application connection.
+A separate [PostgreSQL session check](../evidence/week-03/3.4.3-postgresql-session-check.png) returned `0 rows` for `lab_app`. It records no matching session at that instant and is not used as evidence of an active application connection.
 
 ## 5. Positive and Negative Security Tests
 

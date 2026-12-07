@@ -55,6 +55,19 @@ The internal tier hosts PostgreSQL as part of the expanded lab. Its data and con
 
 The recorded security tests cover HTTP reachability, source-restricted SSH, private database access, and a blocked private port. Commands, evidence, and limitations are documented in the [security test record](docs/security-tests.md).
 
+## Evidence Organization
+
+Screenshots are grouped by project week. Each numbered filename identifies the week, step, and subject.
+
+```text
+evidence/
+  architecture/  # General architecture diagram
+  week-01/       # Governance and budget setup
+  week-02/       # Virtual network and NSG configuration
+  week-03/       # Workloads, PostgreSQL, and security tests
+  week-04/       # Monitoring, costs, and Bicep validation
+```
+
 ## Project Roadmap
 
 | Week | Focus Area | Status |
@@ -78,13 +91,13 @@ Establish the foundation of the Azure infrastructure by organizing cloud resourc
 
 | Activity | Result | Evidence |
 |---|---|---|
-| Subscription review | Confirmed an active Azure for Students subscription and the current user's Owner role | [Subscription overview](screenshots/1.1-subscription.png) |
-| Resource group | Created `rg-az104-lab` as the management scope for the project | [Resource group and tags](screenshots/1.3.1-resource-group-tags.png) |
-| Resource tagging | Applied `project=az104-lab`, `environment=lab`, and `owner=student` | [Saved tags](screenshots/1.3.1-resource-group-tags.png) |
-| Budget configuration | Captured `budget-az104-lab` with a monthly amount of USD 10 | [Budget configuration](screenshots/1.3.2-budget-configuration.png) |
-| Alert configuration | Captured actual-cost thresholds at 50%, 80%, and 100% (USD 5, 8, and 10) | [Alert configuration](screenshots/1.3.3-budget-alerts.png) |
+| Subscription review | Confirmed an active Azure for Students subscription and the current user's Owner role | [Subscription overview](evidence/week-01/1.1-subscription.png) |
+| Resource group | Created `rg-az104-lab` as the management scope for the project | [Resource group and tags](evidence/week-01/1.3.1-resource-group-tags.png) |
+| Resource tagging | Applied `project=az104-lab`, `environment=lab`, and `owner=student` | [Saved tags](evidence/week-01/1.3.1-resource-group-tags.png) |
+| Budget configuration | Captured `budget-az104-lab` with a monthly amount of USD 10 | [Budget configuration](evidence/week-01/1.3.2-budget-configuration.png) |
+| Alert configuration | Captured actual-cost thresholds at 50%, 80%, and 100% (USD 5, 8, and 10) | [Alert configuration](evidence/week-01/1.3.3-budget-alerts.png) |
 
-The budget settings are complemented by a [received notification at the USD 5 threshold](screenshots/4.2.1-budget-50-percent-email-notification.jpeg), representing 50% of the USD 10 budget. The budget supports spending awareness and does not enforce a spending cap.
+The budget settings are complemented by a [received notification at the USD 5 threshold](evidence/week-04/4.2.1-budget-50-percent-email-notification.jpeg), representing 50% of the USD 10 budget. The budget supports spending awareness and does not enforce a spending cap.
 
 The current user's Owner role is recorded as part of the subscription review. Custom RBAC assignments and access tests have not yet been documented.
 

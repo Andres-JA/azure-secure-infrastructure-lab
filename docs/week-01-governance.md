@@ -18,7 +18,7 @@ Reviewed the subscription overview and confirmed an active **Azure for Students*
 
 This establishes the subscription context for subsequent deployments. VM quotas, regional availability, and remaining student credits require separate checks before creating compute resources.
 
-![Azure for Students subscription overview showing an active subscription and the Owner role](../screenshots/1.1-subscription.png)
+![Azure for Students subscription overview showing an active subscription and the Owner role](../evidence/week-01/1.1-subscription.png)
 
 ## 2. Dedicated Resource Group
 
@@ -36,7 +36,7 @@ Applied three tags to make the resource group's purpose and ownership easy to id
 | `environment` | `lab` | Identify the environment as a learning lab |
 | `owner` | `student` | Record responsibility for the lab |
 
-![Tags saved on rg-az104-lab: environment lab, owner student, and project az104-lab](../screenshots/1.3.1-resource-group-tags.png)
+![Tags saved on rg-az104-lab: environment lab, owner student, and project az104-lab](../evidence/week-01/1.3.1-resource-group-tags.png)
 
 ## 4. Monthly Budget
 
@@ -50,7 +50,7 @@ Configured **`budget-az104-lab`** at the `rg-az104-lab` scope with a **USD 10 mo
 | Amount | USD 10 |
 | Validity shown | November 1 - December 20, 2026 |
 
-![Azure budget configuration showing budget-az104-lab with a monthly amount of USD 10](../screenshots/1.3.2-budget-configuration.png)
+![Azure budget configuration showing budget-az104-lab with a monthly amount of USD 10](../evidence/week-01/1.3.2-budget-configuration.png)
 
 ## 5. Spending Alert Thresholds
 
@@ -62,7 +62,7 @@ Set three **actual-cost** thresholds to flag increasing consumption of the month
 | 80% | USD 8 | Check running resources and remaining exercises |
 | 100% | USD 10 | Review spending and decide which resources to stop or remove |
 
-![Budget alert configuration showing actual-cost thresholds at 50, 80, and 100 percent](../screenshots/1.3.3-budget-alerts.png)
+![Budget alert configuration showing actual-cost thresholds at 50, 80, and 100 percent](../evidence/week-01/1.3.3-budget-alerts.png)
 
 The screenshots document the budget and alert settings. Notification delivery has not been verified. **The budget does not cap spending or automatically stop resources.** Its validity must also be reviewed if the lab continues beyond December 20, 2026.
 

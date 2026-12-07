@@ -12,7 +12,7 @@ Created **`vnet-az104`** in **`rg-az104-lab`** with the address space **`10.0.0.
 
 The address range accommodates separate workload subnets and leaves room for additional network segments as the lab grows.
 
-![VNet overview showing vnet-az104, the 10.0.0.0/16 address space, and North Central US](../screenshots/2.1-vnet-address-space.png)
+![VNet overview showing vnet-az104, the 10.0.0.0/16 address space, and North Central US](../evidence/week-02/2.1-vnet-address-space.png)
 
 ## 2. Web Subnet
 
@@ -20,7 +20,7 @@ Created the web subnet with **`10.0.1.0/24`** for the Linux web VM. In the expan
 
 The creation screenshot records the subnet as **`subnet-web`**. Keeping the web tier in its own subnet provides a separate scope for its HTTP and administrative access rules.
 
-![Subnet creation confirmation showing subnet-web with the 10.0.1.0/24 range](../screenshots/2.2-subnet-web.png)
+![Subnet creation confirmation showing subnet-web with the 10.0.1.0/24 range](../evidence/week-02/2.2-subnet-web.png)
 
 ## 3. Private Subnet
 
@@ -32,7 +32,7 @@ Created **`snet-private`** with **`10.0.2.0/24`** for the internal Linux VM, whi
 | `subnet-web` | `10.0.1.0/24` | Web and application tier |
 | `snet-private` | `10.0.2.0/24` | Private PostgreSQL tier |
 
-![Subnet list showing the default, web, and private subnets with non-overlapping address ranges](../screenshots/2.3-subnets-web-and-private.png)
+![Subnet list showing the default, web, and private subnets with non-overlapping address ranges](../evidence/week-02/2.3-subnets-web-and-private.png)
 
 The subnet screenshots capture the initial configuration, before NSG associations were visible. **Separate subnets alone do not enforce traffic isolation**; the following NSG rules define which connections are allowed or denied when applied to the workloads.
 
@@ -47,7 +47,7 @@ Configured **`nsg-web`** with two custom inbound rules:
 
 HTTP supports the public Nginx demonstration. The SSH rule restricts administrative access to the configured source IP; the intended source is a single public address with a `/32` prefix. That address is hidden in the screenshot.
 
-![Web NSG inbound rules showing HTTP on port 80 and source-restricted SSH on port 22](../screenshots/2.5-nsg-web-inbound-rules.png)
+![Web NSG inbound rules showing HTTP on port 80 and source-restricted SSH on port 22](../evidence/week-02/2.5-nsg-web-inbound-rules.png)
 
 ## 5. Private Network Security Group
 
@@ -60,7 +60,7 @@ Configured **`nsg-private`** with an SSH exception followed by an explicit deny 
 
 The lower numerical priority is evaluated first, so SSH matches the exception before the broader deny. This establishes a controlled administrative path between the two workload subnets.
 
-![Initial private NSG inbound rules showing an SSH exception at priority 200 and a deny at priority 300](../screenshots/2.6-nsg-private-inbound-rules.png)
+![Initial private NSG inbound rules showing an SSH exception at priority 200 and a deny at priority 300](../evidence/week-02/2.6-nsg-private-inbound-rules.png)
 
 This screenshot records the initial policy. Week 3 extends it with a specific PostgreSQL exception for the application, while retaining the broader deny.
 
