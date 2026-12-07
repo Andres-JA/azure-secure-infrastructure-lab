@@ -23,7 +23,9 @@ The lab uses **Azure for Students**. **Weeks 1 through 3 are documented, and Wee
 
 ## Architecture
 
-![Planned Azure architecture showing a public Nginx web VM, a private Linux VM, separate subnets and NSGs, and supporting governance and monitoring services](screenshots/architecture-diagram.png)
+![Azure architecture showing Nginx and Flask/Gunicorn on the web VM, PostgreSQL on a private VM, and monitoring and log storage](evidence/architecture/architecture-diagram.png)
+
+[Editable architecture diagram (.drawio)](evidence/architecture/Azure_Secure_Infrastructure_Lab_Web.drawio)
 
 *Conceptual architecture. Diagram labels and addresses are illustrative; the documented workload configuration and weekly evidence describe the implementation. Key Vault remains an optional extension.*
 
